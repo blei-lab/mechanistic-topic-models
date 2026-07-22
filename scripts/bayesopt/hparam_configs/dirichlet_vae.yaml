@@ -1,0 +1,22 @@
+name: dirichlet_vae
+method: bayes
+metric:
+  name: topic_quality
+  goal: maximize
+
+parameters:
+  alpha:
+    distribution: log_uniform_values
+    min: 0.01
+    max: 5.0
+  lr:
+    distribution: log_uniform_values
+    min: 1e-3
+    max: 1e-1
+  warm_up_period:
+    distribution: int_uniform
+    min: 100
+    max: 200
+  use_rsvi:
+    distribution: categorical
+    values: [true, false]

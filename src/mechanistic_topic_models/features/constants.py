@@ -1,0 +1,12 @@
+PATH_BAG_OF_WORDS_VOCABULARY = "vocabulary.json"
+PATH_BAG_OF_WORDS_DATA = "bag_of_words.h5"
+PATH_LABELS = ".labels.json"
+PATH_LLM_ACTIVATIONS = "llm_activations.h5"
+PATH_SAE_ACTIVATIONS = "sae_activations.h5"
+PATH_SAE_ACTIVATIONS_MEAN = "sae_activations_mean.h5"
+PATH_SAE_ACTIVATIONS_SUM_DISCRETE = "sae_activations_sum_discrete.h5"
+PATH_HASHED_ATTRIBUTES = "hashed_attributes.json"
+
+PATH_FEATURE_IDS = "feature_ids.txt"
+PATH_FEATURE_IDS_DESCRIPTIONS_KEPT = "feature_ids_kept_descriptions.json"
+PATH_FEATURE_IDS_DESCRIPTIONS_REMOVED = "feature_ids_removed_descriptions.json"

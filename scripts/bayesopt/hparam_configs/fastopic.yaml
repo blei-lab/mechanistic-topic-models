@@ -1,0 +1,23 @@
+name: fastopic
+method: bayes
+metric:
+  name: topic_quality
+  goal: maximize
+
+parameters:
+  DT_alpha:
+    distribution: int_uniform
+    min: 1
+    max: 25
+  TW_alpha:
+    distribution: int_uniform
+    min: 1
+    max: 25
+  num_epochs:
+    distribution: int_uniform
+    min: 100
+    max: 400
+  sinkhorn_stop_threshold:
+    distribution: log_uniform_values
+    min: 1e-7
+    max: 5e-2

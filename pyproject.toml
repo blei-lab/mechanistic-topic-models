@@ -1,0 +1,65 @@
+[project]
+name = "mechanistic_topic_models"
+version = "0.1.0"
+description = "Steerable feature-based topic models using SAEs"
+license = { text = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.9,<4.0"
+dependencies = [
+    "numpy >= 1.24",
+    "jaxtyping >= 0.2.19",
+    "einops >= 0.8.0",
+    "scipy >= 1.13",
+    "tqdm >= 4.66.4",
+    "scikit-learn >= 1.5.0",
+    "torch >= 2.0",
+    "h5py >= 3.12",
+    "transformers >= 4.40",
+    "lightning >= 2.4",
+    "names_generator >= 0.2.0",
+    "wandb (>=0.19.8,<0.20.0)",
+    "openai >= 1.54",
+    "poetry (>=2.0.0,<3.0.0)",
+    "gensim (>=4.3.3,<5.0.0)",
+    "matplotlib (>=3.7.0,<4.0.0)",
+    "plotly (>=6.1.2,<7.0.0)",
+    "accelerate (>=1.7.0,<2.0.0)",
+    "pyyaml (>=6.0.2,<7.0.0)",
+    "hdbscan (>=0.8.40,<0.9.0)",
+    "datasets (>=4.5.0,<5.0.0)",
+]
+
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = { find = { where = ["src"] } }
+
+[tool.setuptools.package-data]
+mechanistic_topic_models = [
+    "pyproject.toml",
+    "README.md",
+    "LICENSE",
+]
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.1.0"  # Linting
+pre-commit = "^2.20.0"
+ipdb = "^0.13.13"
+seaborn = "^0.13.2"
+statsmodels = "^0.14.4"
+bertopic = { git = "https://github.com/carolinazheng/BERTopic.git", branch = "master" }
+fastopic = { git = "https://github.com/velezbeltran/FASTopic.git", branch = "master" }
+
+[tool.ruff]
+ignore = [
+    "RUF001", # ruff-specific rules ambiguous-unicode-character-string
+    "S101", # flake8-bandit assert
+    "S308", # flake8-bandit suspicious-mark-safe-usage
+    "E501", # pycodestyle line-too-long
+    "F722", # Syntax error (issue with jaxtyping)
+    "F821", # Issue with jax typing
+    "UP037", # do not remove quotes around annotations (when __future__.annotations is imported)
+]
+line-length = 95

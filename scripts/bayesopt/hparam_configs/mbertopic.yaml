@@ -1,0 +1,25 @@
+name: mbertopic
+method: bayes
+metric:
+  name: topic_quality
+  goal: maximize
+
+parameters:
+  umap_num_neighbors:
+    distribution: int_uniform
+    min: 5
+    max: 50
+  umap_num_components:
+    distribution: int_uniform
+    min: 5
+    max: 50
+  min_topic_size:
+    distribution: int_uniform
+    min: 5
+    max: 15
+  continuous_use_counts_for_embeddings:
+    distribution: categorical
+    values: [true, false]
+  continuous_use_sentence_embeddings:
+    distribution: categorical
+    values: [true, false]

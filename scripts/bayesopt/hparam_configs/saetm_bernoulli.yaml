@@ -1,0 +1,26 @@
+name: saetm_bernoulli
+method: bayes
+metric:
+  name: topic_quality
+  goal: maximize
+
+parameters:
+  dropout:
+    distribution: uniform
+    min: 0
+    max: 0.1
+  decoder_dropout:
+    distribution: uniform
+    min: 0
+    max: 0.1
+  learning_rate:
+    distribution: log_uniform_values
+    min: 1e-3
+    max: 1e-2
+  weight_decay:
+    distribution: log_uniform_values
+    min: 1e-7
+    max: 1e-5
+  scheduler_type:
+    distribution: categorical
+    values: [null, "cosine"]

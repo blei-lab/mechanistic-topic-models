@@ -1,0 +1,18 @@
+name: etm
+method: bayes
+metric:
+  name: topic_quality
+  goal: maximize
+
+parameters:
+  lr:
+    distribution: log_uniform_values
+    min: 1e-4
+    max: 1e-2
+  wdecay:
+    distribution: log_uniform_values
+    min: 1e-7
+    max: 1e-5
+  use_document_completion_valid:
+    distribution: categorical
+    values: [true, false]

@@ -1,0 +1,29 @@
+name: mfastopic
+method: bayes
+metric:
+  name: topic_quality
+  goal: maximize
+
+parameters:
+  DT_alpha:
+    distribution: int_uniform
+    min: 1
+    max: 25
+  TW_alpha:
+    distribution: int_uniform
+    min: 1
+    max: 25
+  continuous_use_counts_for_embeddings:
+    distribution: categorical
+    values: [true, false]
+  continuous_use_sentence_embeddings:
+    distribution: categorical
+    values: [true, false]
+  num_steps:
+    distribution: int_uniform
+    min: 100
+    max: 400
+  sinkhorn_stop_threshold:
+    distribution: log_uniform_values
+    min: 1e-7
+    max: 5e-2
